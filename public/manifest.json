@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Tharoorify",
+  "version": "1.0.0",
+  "description": "Seamlessly log vocabulary words to Google Sheets.",
+  "action": {
+    "default_popup": "index.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"]
+    }
+  ],
+  "permissions": ["contextMenus", "storage", "identity"],
+  "host_permissions": [
+    "https://api.dictionaryapi.dev/*",
+    "https://sheets.googleapis.com/*",
+    "https://www.googleapis.com/*"
+  ]
+}
