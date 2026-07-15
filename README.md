@@ -7,6 +7,8 @@ A frictionless, serverless Chrome extension that acts as an on-demand dictionary
 - **Context-Aware Lookups:** Highlight any word, right-click, and instantly see its pronunciation and definition injected directly into the current webpage via a sleek modal.
 - **Serverless Architecture:** Completely free and highly secure backend powered by Google Workspace (Google Drive and Google Sheets APIs). Users retain 100% ownership of their data.
 - **Cache-Aside Syncing:** Utilizes a hidden master configuration file in Google Drive to automatically sync the user's Google Sheet ID across multiple devices.
+- **Audio-Samples** You can hear to complex pronounciations and seamingly improve your diction.
+- **Google Auth and More** After signingin you can evwn log your words to your own Google Sheet and track your vocabulary progress.
 
 ## How It Works
 
