@@ -13,7 +13,7 @@ chrome.contextMenus.onClicked.addListener(async (info, tab) => {
     let definition = "";
     let partOfSpeech = "";
     let pronunciation = "";
-
+    let audioUrl = "";
     try {
       const response = await fetch(
         `https://api.dictionaryapi.dev/api/v2/entries/en/${selectedWord}`,
@@ -28,6 +28,13 @@ chrome.contextMenus.onClicked.addListener(async (info, tab) => {
           data[0].phonetic ||
           (data[0].phonetics.find((p) => p.text) || {}).text ||
           "";
+
+        const audioObj = data[0].phonetics.find(
+          (p) => p.audio && p.audio.length > 0,
+        );
+        if (audioObj) {
+          audioUrl = await fetchAudioAsBase64(audioObj.audio);
+        }
       }
     } catch (error) {
       console.error("API Network Error:", error);
@@ -38,6 +45,7 @@ chrome.contextMenus.onClicked.addListener(async (info, tab) => {
       definition: definition,
       partOfSpeech: partOfSpeech,
       pronunciation: pronunciation,
+      audioUrl: audioUrl,
       date: new Date().toLocaleDateString(),
     };
 
@@ -114,4 +122,18 @@ async function appendRowToSheet(sheetId, token, data) {
 
   if (!response.ok)
     console.error("Failed to append to sheet:", await response.text());
+}
+async function fetchAudioAsBase64(url) {
+  try {
+    const res = await fetch(url);
+    const buffer = await res.arrayBuffer();
+    let binary = "";
+    const bytes = new Uint8Array(buffer);
+    for (let i = 0; i < bytes.byteLength; i++) {
+      binary += String.fromCharCode(bytes[i]);
+    }
+    return `data:audio/mp3;base64,${btoa(binary)}`;
+  } catch (e) {
+    return "";
+  }
 }

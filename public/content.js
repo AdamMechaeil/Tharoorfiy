@@ -60,13 +60,20 @@ function showDictionaryModal(data) {
     <div style="padding: 16px; border-bottom: 1px solid #e5e7eb; display: flex; justify-content: space-between; align-items: flex-start;">
       <div>
         <h2 style="margin: 0; font-size: 20px; font-weight: bold; color: #111827;">${data.word}</h2>
-        <p style="margin: 4px 0 0; font-size: 14px; color: #6b7280; font-style: italic;">
-          ${data.pronunciation} <span style="font-size: 12px; background: #f3f4f6; padding: 2px 6px; border-radius: 4px; margin-left: 4px; font-style: normal;">${data.partOfSpeech}</span>
-        </p>
+        <div style="margin: 4px 0 0; font-size: 14px; color: #6b7280; font-style: italic; display: flex; align-items: center; gap: 6px;">
+          <span>${data.pronunciation}</span>
+          <span style="font-size: 12px; background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-style: normal;">${data.partOfSpeech}</span>
+          ${
+            data.audioUrl
+              ? `<button id="tharoorify-audio-btn" style="background:none; border:none; cursor:pointer; padding:2px; display:flex; align-items:center; color:#0ea5e9; border-radius:50%; transition:background 0.2s;" onmouseover="this.style.background='#e0f2fe'" onmouseout="this.style.background='none'">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
+                 </button>`
+              : ""
+          }
+        </div>
       </div>
       <button id="tharoorify-close-btn" style="background: none; border: none; cursor: pointer; font-size: 18px; color: #9ca3af;">✖</button>
     </div>
-    
     <div style="padding: 16px;">
       <p style="margin: 0 0 16px 0; font-size: 15px; line-height: 1.5; color: #374151;">
         ${data.definition || "<em>No definition found.</em>"}
@@ -101,4 +108,13 @@ function showDictionaryModal(data) {
         payload: data,
       });
     });
+  if (data.audioUrl) {
+    const audioBtn = document.getElementById("tharoorify-audio-btn");
+    if (audioBtn) {
+      const audio = new Audio(data.audioUrl);
+      audioBtn.addEventListener("click", () => {
+        audio.play().catch((e) => console.error("Audio play failed:", e));
+      });
+    }
+  }
 }
