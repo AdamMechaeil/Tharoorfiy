@@ -1,7 +1,7 @@
 chrome.runtime.onInstalled.addListener(() => {
   chrome.contextMenus.create({
     id: "tharoorify-log",
-    title: "Tharoorify: Look up & Log",
+    title: "Tharoorify: Look for the meaning",
     contexts: ["selection"],
   });
 });

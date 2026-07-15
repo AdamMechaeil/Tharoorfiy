@@ -3,6 +3,9 @@
   "name": "Tharoorify",
   "version": "1.0.0",
   "description": "Seamlessly log vocabulary words to Google Sheets.",
+  "icons": {
+    "128": "icon.png"
+  },
   "action": {
     "default_popup": "index.html"
   },

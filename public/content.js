@@ -6,7 +6,7 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
   if (request.action === "LOG_SUCCESS") {
     const logBtn = document.getElementById("tharoorify-log-btn");
     if (logBtn) {
-      logBtn.innerText = "✅ Logged to Sheets!";
+      logBtn.innerText = "Logged to Sheets";
       logBtn.style.backgroundColor = "#22c55e";
       logBtn.disabled = true;
       logBtn.style.cursor = "default";
@@ -23,7 +23,7 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
   if (request.action === "LOG_ERROR") {
     const logBtn = document.getElementById("tharoorify-log-btn");
     if (logBtn) {
-      logBtn.innerText = `⚠️ ${request.message}`;
+      logBtn.innerText = request.message;
       logBtn.style.backgroundColor = "#ef4444";
       setTimeout(() => {
         logBtn.innerText = "Log to Google Sheets";

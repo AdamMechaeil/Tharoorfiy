@@ -47,7 +47,7 @@ function App() {
         if (fileData.sheetId) {
           chrome.storage.sync.set({ tharoorifySheetId: fileData.sheetId });
           setSheetId(fileData.sheetId);
-          setStatus("Connection restored from Google Drive! 🎉");
+          setStatus("Connection restored from Google Drive.");
           return true;
         }
       }
@@ -117,41 +117,43 @@ function App() {
   };
 
   return (
-    <div className="flex h-screen items-center justify-center bg-gray-100 dark:bg-gray-900">
-      <div className="rounded-2xl bg-white p-8 shadow-xl dark:bg-gray-800 text-center w-80">
-        <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
-          Tharoorify
-        </h1>
-        <p className="text-sm text-gray-500 dark:text-gray-400 mb-6 font-medium">
-          {status}
-        </p>
+    <div className="flex min-h-[300px] w-80 flex-col justify-center bg-white p-8 text-center dark:bg-gray-800">
 
-        {!isLoggedIn ? (
-          <button
-            onClick={handleLogin}
-            className="w-full rounded-lg bg-sky-500 px-6 py-2 text-white font-semibold hover:bg-sky-600 transition-colors shadow-md"
+      <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
+        Tharoorify
+      </h1>
+      <p className="text-sm text-gray-500 dark:text-gray-400 mb-6 font-medium">
+        {status}
+      </p>
+
+      {!isLoggedIn ? (
+        <button
+          onClick={handleLogin}
+          className="w-full rounded-lg bg-sky-500 px-6 py-2 text-white font-semibold hover:bg-sky-600 transition-colors shadow-md"
+        >
+          Sign in with Google
+        </button>
+      ) : !sheetId ? (
+        <button
+          onClick={createSheet}
+          className="w-full rounded-lg bg-red-500 px-6 py-2 text-white font-semibold hover:bg-red-600 transition-colors shadow-md"
+        >
+          Create my Vocabulary Sheet
+        </button>
+      ) : (
+        <div className="bg-sky-50 dark:bg-sky-900/30 p-4 rounded-lg border border-sky-100 dark:border-sky-800">
+          <p className="text-sky-700 dark:text-sky-300 font-semibold mb-2">You are ready to log words!</p>
+          <a
+            href={`https://docs.google.com/spreadsheets/d/${sheetId}/edit`}
+            target="_blank"
+            className="text-xs text-sky-500 hover:underline"
           >
-            Sign in with Google
-          </button>
-        ) : !sheetId ? (
-          <button
-            onClick={createSheet}
-            className="w-full rounded-lg bg-red-500 px-6 py-2 text-white font-semibold hover:bg-red-600 transition-colors shadow-md"
-          >
-            Create my Vocabulary Sheet
-          </button>
-        ) : (
-          <div className="bg-sky-50 dark:bg-sky-900/30 p-4 rounded-lg border border-sky-100 dark:border-sky-800">
-            <p className="text-sky-700 dark:text-sky-300 font-semibold mb-2">You are ready to log words!</p>
-            <a
-              href={`https://docs.google.com/spreadsheets/d/${sheetId}/edit`}
-              target="_blank"
-              className="text-xs text-sky-500 hover:underline"
-            >
-              Open Google Sheet ↗
-            </a>
-          </div>
-        )}
+            Open Google Sheet ↗
+          </a>
+        </div>
+      )}
+      <div className="mt-8 text-xs text-gray-400 dark:text-gray-500 border-t border-gray-100 dark:border-gray-700 pt-4">
+        Built by <a href="https://adamn.in" target="_blank" className="text-sky-500 hover:underline font-bold transition-colors hover:text-sky-600">adamn.in</a> with ❤️
       </div>
     </div>
   );
